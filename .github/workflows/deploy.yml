@@ -1,0 +1,55 @@
+name: Production Approval Pipeline
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "envs/**"
+      - ".github/CODEOWNERS"
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate environment files
+        run: |
+          echo "Validating environment configurations..."
+          test -f envs/dev/config.yaml
+          test -f envs/staging/config.yaml
+          test -f envs/prod/config.yaml
+          echo "All configuration files exist."
+
+  deploy-production:
+    name: Production Deployment
+    needs: validate
+    runs-on: ubuntu-latest
+
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Production deployment simulation
+        run: |
+          echo "Production approval received."
+          echo "Starting production deployment..."
+          echo "Production deployment completed successfully."

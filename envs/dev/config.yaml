@@ -1,0 +1,4 @@
+environment: development
+application: approval-demo
+replicas: 1
+deployment_mode: automatic

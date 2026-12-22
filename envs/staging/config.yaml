@@ -1,0 +1,4 @@
+environment: staging
+application: approval-demo
+replicas: 2
+deployment_mode: automatic

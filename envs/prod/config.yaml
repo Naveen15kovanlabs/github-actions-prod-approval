@@ -1,0 +1,4 @@
+environment: production
+application: approval-demo
+replicas: 3
+deployment_mode: manual-approval
